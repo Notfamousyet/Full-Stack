@@ -38,4 +38,5 @@ and add method in models
 16) Install cookie parser and multer(middleware for handling form-data which is primarily used for uploading files)
 "npm i cookie-parser"
 "npm i multer"
-17) Create controller route and all things for models
+17) Create controller route and all things for models and accessRefreshTokens also 
+18) Will going to create Access and refresh token and refreshToken will be stored in database when access token expires we will go to another route and ask to generate new access and refresh token delete existing refreshToken and add new to it
