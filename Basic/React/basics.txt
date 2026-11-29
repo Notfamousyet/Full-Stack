@@ -1,0 +1,1 @@
+-- used this command to create react application "npx create-react-app my-app"
