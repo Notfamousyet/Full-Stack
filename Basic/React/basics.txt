@@ -1,3 +1,5 @@
 -- used this command to create react application "npx create-react-app my-app"
 
 -- React-dom is used when working with browser and React-native when working with phones
+
+-- to create vite application "npm create vite@latest" and "npm i" run this command in project
