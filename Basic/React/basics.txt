@@ -2,4 +2,13 @@
 
 -- React-dom is used when working with browser and React-native when working with phones
 
--- to create vite application "npm create vite@latest" and "npm i" run this command in project "npm install tailwindcss @tailwindcss/vite"
+-- to create vite application "npm create vite@latest" and "npm i" run this command in project 
+"npm install tailwindcss @tailwindcss/vite" => import tailwindcss from '@tailwindcss/vite'  => tailwindcss() => @import "tailwindcss";
+"npm i react-router-dom"
+type "rfce"
+
+-- hooks
+    useState: Stores data that changes over time and automatically re-renders the UI whenever that data updates.
+    useEffect: Runs side effects (like fetching data or regenerating a password) automatically when the component loads or specific values change.
+    useRef: Grabs direct access to a DOM element (like an <input> box) or stores a value across renders without triggering a UI re-render.
+    useCallback: Caches (memoizes) a function definition between renders so it isn't recreated unnecessarily unless its dependencies change.
