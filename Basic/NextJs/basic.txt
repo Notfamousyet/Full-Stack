@@ -1,0 +1,4 @@
+-- npx create-next-app@latest
+    npm i
+    npm run dev
+    npm i axios bcryptjs jsonwebtoken nodemailer react-hot-toast mongoose
