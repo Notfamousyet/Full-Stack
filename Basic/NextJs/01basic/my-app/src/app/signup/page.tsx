@@ -14,6 +14,7 @@ export default function SignupPage() {
 
   const [buttonDisabled, setButtonDisabled] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
+
   const onSignup = async () => {
     try {
       setLoading(true);
@@ -22,13 +23,16 @@ export default function SignupPage() {
       router.push("/login");
     } catch (error: any) {
       console.log("Signup failed", error.message);
-    }finally {
+    } finally {
       setLoading(false);
     }
   };
+
   useEffect(() => {
     if (
-      user.email.length > 0 && user.password.length > 0 && user.username.length > 0
+      user.email.length > 0 &&
+      user.password.length > 0 &&
+      user.username.length > 0
     ) {
       setButtonDisabled(false);
     } else {
@@ -42,7 +46,7 @@ export default function SignupPage() {
       <hr />
       <label htmlFor="username">username</label>
       <input
-        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-black"
+        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-white placeholder:text-gray-400"
         id="username"
         type="text"
         value={user.username}
@@ -51,7 +55,7 @@ export default function SignupPage() {
       />
       <label htmlFor="email">email</label>
       <input
-        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-black"
+        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-white placeholder:text-gray-400"
         id="email"
         type="text"
         value={user.email}
@@ -60,7 +64,7 @@ export default function SignupPage() {
       />
       <label htmlFor="password">password</label>
       <input
-        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-black"
+        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-white placeholder:text-gray-400"
         id="password"
         type="password"
         value={user.password}
@@ -69,6 +73,7 @@ export default function SignupPage() {
       />
       <button
         onClick={onSignup}
+        disabled={buttonDisabled || loading}
         className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600"
       >
         {buttonDisabled ? "Please fill all fields" : "Signup"}

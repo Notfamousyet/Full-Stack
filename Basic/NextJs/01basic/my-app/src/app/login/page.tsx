@@ -21,10 +21,11 @@ export default function LoginPage() {
       router.push("/profile");
     } catch (error: any) {
       console.log("Login failed", error.message);
-    }finally {
+    } finally {
       setLoading(false);
     }
   };
+
   useEffect(() => {
     if (user.email.length > 0 && user.password.length > 0) {
       setButtonDisabled(false);
@@ -39,7 +40,7 @@ export default function LoginPage() {
       <hr />
       <label htmlFor="email">email</label>
       <input
-        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-black"
+        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-white placeholder:text-gray-400"
         id="email"
         type="text"
         value={user.email}
@@ -48,7 +49,7 @@ export default function LoginPage() {
       />
       <label htmlFor="password">password</label>
       <input
-        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-black"
+        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-white placeholder:text-gray-400"
         id="password"
         type="password"
         value={user.password}
@@ -57,9 +58,10 @@ export default function LoginPage() {
       />
       <button
         onClick={onLogin}
+        disabled={buttonDisabled || loading}
         className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600"
       >
-        Login here
+        {buttonDisabled ? "Fill email and password" : "Login here"}
       </button>
       <Link href="/signup">Visit Signup page</Link>
     </div>
